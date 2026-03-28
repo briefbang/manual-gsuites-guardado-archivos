@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G-Suites · Manual de Guardado — Brief Bang</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+
+/* ── RESET & BASE ─────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --green:      #06C263;
+  --dark-green: #013334;
+  --orange:     #F3532B;
+  --gray:       #F1F1F1;
+  --white:      #FFFFFF;
+  --text:       #1A1A1A;
+  --muted:      #888888;
+  --max:        860px;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: var(--gray);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── HEADER / HERO ────────────────────────────────────── */
+.hero {
+  background: var(--white);
+  border-bottom: 4px solid var(--green);
+  padding: 64px 48px 56px;
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  max-width: 100%;
+}
+
+.hero-line {
+  width: 4px;
+  background: var(--dark-green);
+  align-self: stretch;
+  flex-shrink: 0;
+  min-height: 120px;
+}
+
+.hero-text { flex: 1; }
+
+.hero-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 16px;
+}
+
+.hero-title {
+  font-size: clamp(28px, 4vw, 52px);
+  font-weight: 900;
+  color: var(--dark-green);
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+  margin-bottom: 16px;
+}
+
+.hero-sub {
+  font-size: 15px;
+  color: var(--muted);
+  font-style: italic;
+  margin-bottom: 32px;
+}
+
+.hero-logo {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--dark-green);
+  letter-spacing: -1px;
+}
+.hero-logo span { font-weight: 400; }
+.hero-tagline {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* ── NAV STICKY ───────────────────────────────────────── */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--dark-green);
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+.nav::-webkit-scrollbar { display: none; }
+
+.nav-inner {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 32px;
+  gap: 0;
+}
+
+.nav-logo {
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--white);
+  padding: 16px 24px 16px 0;
+  border-right: 1px solid rgba(255,255,255,0.15);
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+.nav-logo span { font-weight: 400; }
+
+.nav a {
+  display: inline-block;
+  color: rgba(255,255,255,0.55);
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 18px 14px;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -3px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.nav a:hover { color: var(--white); border-bottom-color: var(--green); }
+
+/* ── CONTENIDO PRINCIPAL ──────────────────────────────── */
+.main {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 56px 24px 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+/* ── BLOQUE DE SECCIÓN ────────────────────────────────── */
+.section {
+  background: var(--white);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 1px 16px rgba(1,51,52,0.06);
+}
+
+/* Header de sección: pill gris + título negro — igual a la presenta */
+.section-head {
+  padding: 24px 32px 20px;
+  border-bottom: 1px solid var(--gray);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-num {
+  background: var(--gray);
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 1px;
+  flex-shrink: 0;
+}
+
+.section-label {
+  font-size: 17px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text);
+}
+
+.section-body {
+  padding: 28px 32px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── APARTADO (bloque verde oscuro con número grande) ─── */
+/* Replica la slide de "Apartado 1. Primero" de la presenta */
+.apartado {
+  background: var(--dark-green);
+  border-radius: 16px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  min-height: 120px;
+}
+
+.apartado-num {
+  background: var(--green);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 20px 16px;
+  gap: 6px;
+}
+
+.apartado-num span {
+  font-size: 52px;
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1;
+}
+
+.apartado-num i {
+  width: 10px;
+  height: 10px;
+  background: var(--white);
+  border-radius: 50%;
+  display: block;
+}
+
+.apartado-content {
+  padding: 28px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+.apartado-title {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--white);
+}
+
+.apartado-body {
+  font-size: 14px;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.65;
+}
+
+/* ── PALABRA CARD (esquina verde oscura) ──────────────── */
+/* Replica el componente "Recuadros para textos" de la presenta */
+.palabra-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.palabra-card {
+  border: 1.5px solid var(--dark-green);
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+}
+
+.palabra-card-header {
+  background: var(--dark-green);
+  padding: 10px 16px;
+  border-radius: 0 0 10px 0;
+  display: inline-block;
+}
+
+.palabra-card-header h3 {
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--white);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.palabra-card-body {
+  padding: 14px 16px 16px;
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.palabra-card-body ul {
+  list-style: disc;
+  padding-left: 18px;
+}
+
+.palabra-card-body li { margin-bottom: 4px; }
+
+/* ── LISTA BB (guión verde) ───────────────────────────── */
+.bb-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bb-list li {
+  padding-left: 20px;
+  position: relative;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.bb-list li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.bb-list li strong { font-weight: 700; }
+
+/* ── EJEMPLO ──────────────────────────────────────────── */
+.ejemplo {
+  background: var(--gray);
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--dark-green);
+  line-height: 1.7;
+}
+
+.ejemplo strong {
+  display: block;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 4px;
+}
+
+/* ── PILL NARANJA (inline highlight) ─────────────────── */
+.pill {
+  display: inline-block;
+  background: var(--orange);
+  color: var(--white);
+  font-weight: 700;
+  border-radius: 6px;
+  padding: 1px 8px;
+  font-size: 13px;
+}
+
+/* ── DOS COLUMNAS ─────────────────────────────────────── */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.col-dark {
+  background: var(--dark-green);
+  border-radius: 12px;
+  padding: 22px 24px;
+}
+
+.col-green {
+  background: var(--green);
+  border-radius: 12px;
+  padding: 22px 24px;
+}
+
+.col-title {
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+
+.col-sub {
+  font-size: 13px;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.5;
+}
+
+/* ── SUBTÍTULO INTERNO ────────────────────────────────── */
+.sub-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--dark-green);
+  border-bottom: 2px solid var(--green);
+  padding-bottom: 4px;
+}
+
+/* ── NOTA / TIP ───────────────────────────────────────── */
+.nota {
+  background: var(--gray);
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 13px;
+  color: var(--dark-green);
+  line-height: 1.6;
+}
+
+/* ── TABLA RESPONSABILIDADES ──────────────────────────── */
+.resp-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.resp-table thead tr { background: var(--dark-green); }
+.resp-table th {
+  padding: 14px 18px;
+  text-align: left;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.resp-table tbody tr:nth-child(odd) td { background: var(--gray); }
+.resp-table tbody tr:nth-child(even) td { background: var(--white); }
+
+.resp-table td {
+  padding: 14px 18px;
+  font-size: 13px;
+  vertical-align: top;
+  border-bottom: 1px solid #e8e8e8;
+  line-height: 1.6;
+}
+
+.resp-table .role {
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--dark-green);
+  width: 150px;
+  white-space: nowrap;
+}
+
+/* ── ÁRBOL ────────────────────────────────────────────── */
+.tree {
+  background: var(--dark-green);
+  border-radius: 12px;
+  padding: 20px 24px;
+  font-size: 13px;
+  color: var(--white);
+  line-height: 2.1;
+}
+
+.tree-row { display: block; }
+.tree-row.root { color: var(--green); font-weight: 700; }
+.tree-row.l1 { padding-left: 20px; }
+.tree-row.l2 { padding-left: 40px; color: rgba(255,255,255,0.8); }
+.tree-row.l3 { padding-left: 60px; color: var(--orange); font-weight: 600; }
+.tree-row.l4 { padding-left: 80px; color: rgba(255,255,255,0.6); font-size: 12px; }
+.tree-row.l5 { padding-left: 100px; color: rgba(255,255,255,0.45); font-size: 12px; }
+.tree-arr { color: var(--green); margin-right: 4px; }
+
+/* ── FOOTER ───────────────────────────────────────────── */
+.footer {
+  background: var(--dark-green);
+  text-align: center;
+  padding: 36px 24px;
+}
+.footer-logo {
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--white);
+  letter-spacing: -1px;
+}
+.footer-logo span { font-weight: 400; }
+.footer-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-top: 8px;
+}
+
+/* ── RESPONSIVE ───────────────────────────────────────── */
+@media (max-width: 640px) {
+  .hero { padding: 40px 24px; flex-direction: column; gap: 24px; }
+  .two-col { grid-template-columns: 1fr; }
+  .palabra-grid { grid-template-columns: 1fr; }
+  .apartado { grid-template-columns: 72px 1fr; }
+  .apartado-num span { font-size: 36px; }
+  .section-head, .section-body { padding: 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── HERO ──────────────────────────────────────────────── -->
+<header class="hero">
+  <div class="hero-line"></div>
+  <div class="hero-text">
+    <div class="hero-eyebrow">G-Suites · Documento interno</div>
+    <h1 class="hero-title">Manual de Guardado<br>y Nombramiento<br>de Archivos</h1>
+    <p class="hero-sub">Guía para la organización de archivos en la unidad compartida de Brief Bang.</p>
+    <div class="hero-logo"><span>BRIEF</span>BANG</div>
+    <div class="hero-tagline">Intensidad con Intención</div>
+  </div>
+</header>
+
+<!-- ── NAV ───────────────────────────────────────────────── -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-logo"><span>BRIEF</span>BANG</div>
+    <a href="#importante">Importante</a>
+    <a href="#decision">Decisión</a>
+    <a href="#arbol">Árbol</a>
+    <a href="#carpetas">Carpetas</a>
+    <a href="#proyecto-diaria">Proyecto / Diaria</a>
+    <a href="#proyectos">Proyectos</a>
+    <a href="#diaria">Diaria</a>
+    <a href="#rrss">RRSS</a>
+    <a href="#off">OFF</a>
+    <a href="#responsabilidades">Responsabilidades</a>
+  </div>
+</nav>
+
+<!-- ── MAIN ───────────────────────────────────────────────── -->
+<main class="main">
+
+  <!-- IMPORTANTE -->
+  <div class="apartado" id="importante">
+    <div class="apartado-num">
+      <span>★</span>
+      <i></i>
+    </div>
+    <div class="apartado-content">
+      <div class="apartado-title">Importante</div>
+      <div class="apartado-body">En las carpetas se guarda la <strong style="color:#fff;">matriz de trabajo de Brief Bang</strong>. Ser muy cautelosos en el guardado y organización de las mismas. Recordá que es importante que todxs puedan acceder a la información en el espacio o tiempo que necesiten, con la misma lógica de pensamiento.</div>
+    </div>
+  </div>
+
+  <!-- DECISIÓN -->
+  <section class="section" id="decision">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <span class="section-label">Decisión</span>
+    </div>
+    <div class="section-body">
+      <p>Guardaremos <span class="pill">TODOS</span> los archivos que produzcamos en Brief Bang dentro de una misma unidad compartida, que se llama <span class="pill">CLIENTES</span>.</p>
+    </div>
+  </section>
+
+  <!-- ÁRBOL -->
+  <section class="section" id="arbol">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <span class="section-label">Árbol de Guardado</span>
+    </div>
+    <div class="section-body">
+      <div class="tree">
+        <span class="tree-row root">📁 CLIENTES</span>
+        <span class="tree-row l1"><span class="tree-arr">└─</span>01 - NOMBRE CLIENTE</span>
+        <span class="tree-row l2"><span class="tree-arr">└─</span>2025</span>
+        <span class="tree-row l3"><span class="tree-arr">├─</span>PROYECTO</span>
+        <span class="tree-row l4"><span class="tree-arr">└─</span>01 - NOMBRE CAMPAÑA</span>
+        <span class="tree-row l3"><span class="tree-arr">└─</span>DIARIA</span>
+        <span class="tree-row l4"><span class="tree-arr">└─</span>01 - ENERO</span>
+        <span class="tree-row l5"><span class="tree-arr">├─</span>RRSS</span>
+        <span class="tree-row l5"><span class="tree-arr">└─</span>OFF</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOMBRAMIENTO -->
+  <section class="section" id="carpetas">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <span class="section-label">Nombramiento de Carpetas</span>
+    </div>
+    <div class="section-body">
+
+      <div class="sub-title">Lineamientos generales</div>
+      <ul class="bb-list">
+        <li>Los nombres de <strong>TODAS</strong> las carpetas y archivos se escriben en <strong>MAYÚSCULA</strong>.</li>
+        <li>Las carpetas que requieran numeración usan el formato: número de dos cifras + espacio + guión + espacio + nombre.</li>
+        <li>Se crea una carpeta por cliente activo.</li>
+      </ul>
+      <div class="ejemplo">
+        <strong>Ejemplo</strong>
+        01 - NOMBRE DE CARPETA<br>02 - NOMBRE DE CARPETA
+      </div>
+
+      <div class="sub-title">Carpeta de clientes (raíz)</div>
+      <ul class="bb-list">
+        <li>Los clientes se numeran según el orden en que se van incorporando.</li>
+      </ul>
+      <div class="ejemplo">
+        <strong>Ejemplo</strong>
+        01 - ALTO ROSARIO &nbsp;/&nbsp; 02 - ALTO NOA &nbsp;/&nbsp; 03 - HOSPITAL PRIVADO
+      </div>
+
+      <div class="sub-title">00 - Back Up Ex Clientes</div>
+      <ul class="bb-list">
+        <li>Cuando un cliente queda inactivo, toda su carpeta se traslada aquí.</li>
+        <li>Dentro se vuelve a ordenar por número y nombre, igual que en la carpeta principal.</li>
+        <li>El historial de clientes anteriores también migra aquí, sin reordenar.</li>
+      </ul>
+
+      <div class="sub-title">Back Up Clientes Vigentes</div>
+      <ul class="bb-list">
+        <li>Dentro de cada cliente vigente: carpeta <strong>BACK UP HASTA 2021</strong> con archivos anteriores, sin reordenar.</li>
+        <li>Desde 2022: una carpeta por año de actividad.</li>
+      </ul>
+
+    </div>
+  </section>
+
+  <!-- PROYECTO / DIARIA -->
+  <section class="section" id="proyecto-diaria">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <span class="section-label">Proyecto / Diaria</span>
+    </div>
+    <div class="section-body">
+      <p>Dentro de cada año organizamos los archivos en dos categorías principales:</p>
+      <div class="two-col">
+        <div class="col-dark">
+          <div class="col-title">01 — PROYECTO</div>
+          <div class="col-sub">Campañas grandes, transversales a varios meses de trabajo.</div>
+        </div>
+        <div class="col-green">
+          <div class="col-title">02 — DIARIA</div>
+          <div class="col-sub">Contenido mensual de gestión diaria, organizado por mes.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYECTOS -->
+  <section class="section" id="proyectos">
+    <div class="section-head">
+      <span class="section-num">05</span>
+      <span class="section-label">01 — Proyectos</span>
+    </div>
+    <div class="section-body">
+      <ul class="bb-list">
+        <li>Aquí guardamos el contenido de <strong>campañas grandes, transversales a varios meses</strong>.</li>
+      </ul>
+
+      <div class="sub-title">Nombre de archivos</div>
+      <p style="font-size:14px;">Formato: <strong>nº de dos cifras — inicial cliente — nombre de campaña — nombre del entregable</strong></p>
+      <div class="ejemplo">
+        <strong>Ejemplo</strong>
+        00 - AR - CAMPAÑA DÍA DEL PADRE - BRIEF
+      </div>
+
+      <div class="sub-title">Versionado</div>
+      <ul class="bb-list">
+        <li>Se guardan <strong>TODOS</strong> los archivos: borradores, presentaciones y editable final.</li>
+        <li><strong>No se sobreescriben</strong> archivos con cambios — se generan nuevos para mantener el proceso completo.</li>
+        <li>Nuevas versiones: agregar al final del nombre <strong>V + número de versión</strong>.</li>
+      </ul>
+      <div class="ejemplo">
+        <strong>Ejemplo versionado</strong>
+        01 - AR - CAMPAÑA DÍA DEL PADRE - CREATIVIDAD ETAPA 1 V1<br>
+        01 - AR - CAMPAÑA DÍA DEL PADRE - CREATIVIDAD ETAPA 1 V2<br>
+        01 - AR - CAMPAÑA DÍA DEL PADRE - CREATIVIDAD ETAPA 1 V3
+      </div>
+    </div>
+  </section>
+
+  <!-- DIARIA -->
+  <section class="section" id="diaria">
+    <div class="section-head">
+      <span class="section-num">06</span>
+      <span class="section-label">02 — Diaria</span>
+    </div>
+    <div class="section-body">
+      <ul class="bb-list">
+        <li>Las carpetas dentro de DIARIA se nombran con número de dos cifras + nombre del mes.</li>
+        <li>Dentro de cada MES se crean dos carpetas: <span class="pill">RRSS</span> y <span class="pill" style="background:var(--dark-green);">OFF</span>.</li>
+      </ul>
+      <div class="ejemplo">
+        <strong>Ejemplo</strong>
+        01 - ENERO &nbsp;/&nbsp; 02 - FEBRERO &nbsp;/&nbsp; 03 - MARZO
+      </div>
+    </div>
+  </section>
+
+  <!-- RRSS -->
+  <section class="section" id="rrss">
+    <div class="section-head">
+      <span class="section-num">07</span>
+      <span class="section-label">RRSS</span>
+    </div>
+    <div class="section-body">
+
+      <div class="sub-title">Organización de carpetas</div>
+      <ul class="bb-list">
+        <li><strong>CADA</strong> contenido / acción / cobertura / placa de marca / etc. se guarda en su propia carpeta.</li>
+        <li>Cada publicación tiene su propia carpeta — son un reflejo de la planificación.</li>
+      </ul>
+      <div class="nota">Lxs contents son responsables de la organización de carpetas y guardado de archivos en este punto del árbol.</div>
+
+      <div class="sub-title">Docs de estrategia / Informes / Pedidos a diseño</div>
+      <p style="font-size:14px;">Formato: <strong>nº — iniciales del cliente — tema/acción — nombre específico</strong></p>
+      <div class="ejemplo">
+        <strong>Ejemplo</strong>
+        00 - AR - DÍA DEL PADRE - COBERTURAS DE REGALO
+      </div>
+
+      <div class="sub-title">Archivos de diseño</div>
+      <p style="font-size:14px;">Formato: <strong>iniciales de cliente — nombre de la acción — tipo de pieza y medidas</strong></p>
+      <div class="ejemplo">
+        <strong>Ejemplo</strong>
+        NOA - STAND CANJE NAVIDAD - FRENTE 120X230CM
+      </div>
+
+      <p style="font-size:12px; color:var(--muted);">Más info: <a href="https://docs.google.com/document/d/1L0-xn2XGBMKR7yfhck1mAFt_kM0Iw1kQu5lrGXBo7Xw/edit" style="color:var(--green); font-weight:600;">Ver documento de referencia →</a></p>
+    </div>
+  </section>
+
+  <!-- OFF -->
+  <section class="section" id="off">
+    <div class="section-head">
+      <span class="section-num">08</span>
+      <span class="section-label">OFF</span>
+    </div>
+    <div class="section-body">
+
+      <ul class="bb-list">
+        <li><strong>TODOS</strong> los archivos generados para cada acción deben estar guardados aquí.</li>
+      </ul>
+
+      <div class="sub-title">Archivos de redacción</div>
+      <ul class="bb-list">
+        <li>Incluyen docs con opciones para pieza madre y/o adaptaciones.</li>
+        <li>Debe quedar <strong>un solo doc por acción</strong> — no es necesario versionar ante modificaciones.</li>
+      </ul>
+
+      <div class="sub-title">Archivos de diseño — Muestras</div>
+      <ul class="bb-list">
+        <li>Deben ser <strong>reemplazados y eliminados</strong> una vez que haya un original confirmado por el cliente.</li>
+      </ul>
+
+      <div class="sub-title">Adaptaciones</div>
+      <ul class="bb-list">
+        <li>El/la diseñadora guarda las adaptaciones según el formato al que pertenecen: <strong>DIGITALES</strong> o <strong>POP</strong>.</li>
+        <li>La adaptación de RRSS se guarda en la carpeta de RRSS — importante para Cuentas y Diseño.</li>
+        <li>Ante cambios: <strong>solo queda el archivo FINAL</strong>. Los anteriores se eliminan.</li>
+        <li>Si hay múltiples opciones para aprobar: nombrar <strong>OPCIÓN 1</strong>, <strong>OPCIÓN 2</strong>, etc. Una vez aprobada la final, eliminar las restantes.</li>
+      </ul>
+
+      <div class="sub-title">Nombres de archivo — Redacción</div>
+      <div class="ejemplo">
+        <strong>Ejemplo</strong>
+        00 - AR - ESPECIAL APPA - REDACCIÓN PIEZA MADRE
+      </div>
+
+      <div class="sub-title">Nombres de archivo — Diseño</div>
+      <div class="ejemplo">
+        <strong>Ejemplo</strong>
+        NOA - STAND CANJE NAVIDAD - FRENTE 120X230CM
+      </div>
+
+      <p style="font-size:12px; color:var(--muted);">Más info: <a href="https://docs.google.com/document/d/1L0-xn2XGBMKR7yfhck1mAFt_kM0Iw1kQu5lrGXBo7Xw/edit" style="color:var(--green); font-weight:600;">Ver documento de referencia →</a></p>
+    </div>
+  </section>
+
+  <!-- RESPONSABILIDADES -->
+  <section class="section" id="responsabilidades">
+    <div class="section-head">
+      <span class="section-num">09</span>
+      <span class="section-label">Responsabilidades</span>
+    </div>
+    <div class="section-body">
+      <table class="resp-table">
+        <thead>
+          <tr>
+            <th>Rol</th>
+            <th>Responsabilidad</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="role">Ej. de Cuentas</td>
+            <td>Arman las carpetas madre de sus clientes, siguiendo el árbol definido y los criterios de nombramiento. Método: copiar el mes anterior, borrar carpetas de acciones específicas y archivos viejos.</td>
+          </tr>
+          <tr>
+            <td class="role">Contents</td>
+            <td>Arman las carpetas de cada acción/contenido del mes a medida que las van haciendo y recibiendo. Responsables de nombrar correctamente los archivos que generan.</td>
+          </tr>
+          <tr>
+            <td class="role">Diseñadorxs</td>
+            <td>Guardan editable y piezas en la carpeta correspondiente, según indica Cuentas o Content en el pedido de Asana (link de drive). Si no les indican dónde, reclamarlo. Responsables de nombrar correctamente los archivos.</td>
+          </tr>
+          <tr>
+            <td class="role">Redactorxs</td>
+            <td>Guardan borrador y presentación en la carpeta correspondiente, según indica Cuentas o Content en el pedido de Asana (link de drive). Si no les indican dónde, reclamarlo. Responsables de nombrar correctamente los archivos.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── FOOTER ─────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="footer-logo"><span>BRIEF</span>BANG</div>
+  <div class="footer-tag">Intensidad con Intención · G-Suites Manual 2025</div>
+</footer>
+
+</body>
+</html>
